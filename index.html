@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce8f1">
+<title>♡ مبینا | My Study Diary</title>
+<style>
+:root{--pink:#fce8f1;--pink2:#ebcbd9;--rose:#c15c91;--deep:#813d69;--muted:#945c7b;--paper:#fff8fb;--border:#eadde5;--bg:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#382b34;font-family:Tahoma,"Segoe UI",sans-serif;padding:22px 14px 36px}
+.app{width:min(100%,620px);margin:auto;display:flex;flex-direction:column;gap:15px}
+.hero{background:var(--pink);border-radius:23px;padding:18px;color:var(--deep);display:flex;flex-direction:column;gap:13px}
+.topline,.progress-label,.stats,.day-head,.bottomline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{border:1px solid #d9b5c8;border-radius:30px;padding:5px 10px;font-size:11px;letter-spacing:.4px;color:#a64e7c;white-space:nowrap}
+.name{font-size:20px;font-weight:700;color:#a64e7c}
+h1{font-size:29px;margin:0;color:var(--deep);direction:ltr;text-align:right}
+.tagline{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
+.hero-img{width:100%;height:112px;object-fit:cover;border-radius:14px;display:block}
+.progress-label{font-weight:700;font-size:14px}
+.percent{font-size:23px;color:#a64e7c;font-weight:700}
+.track{height:10px;border-radius:20px;background:var(--pink2);overflow:hidden}
+.fill{height:100%;width:0;background:var(--rose);border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--paper);border-radius:12px;padding:10px 5px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#a64e7c;margin-bottom:3px}
+.stat span{font-size:11px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.section-title h2{font-size:19px;margin:0}
+.days{display:flex;flex-direction:column;gap:11px}
+.day{border:1px solid var(--border);border-radius:17px;padding:14px;display:flex;flex-direction:column;gap:11px;background:white}
+.day-head{cursor:pointer;user-select:none}
+.day-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.subjects{font-size:11px;color:#85808a;margin-top:6px}
+.day-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.count{font-size:11px;border-radius:20px;padding:5px 9px;background:#f8eaf1;color:#a64e7c;white-space:nowrap}
+.count.complete{background:#e7f5ec;color:#398453}
+.chevron{font-size:18px;color:#8b8790;line-height:1}
+.exam-badge{font-size:10px;background:#e7f5ec;color:#398453;border-radius:20px;padding:4px 8px}
+.tasks{border-top:1px solid #eee7ec;padding-top:10px;display:flex;flex-direction:column;gap:12px}
+.task{display:flex;align-items:flex-start;gap:9px;line-height:1.8;font-size:13px}
+.task input{appearance:none;-webkit-appearance:none;flex:0 0 19px;width:19px;height:19px;border:1.7px solid #c99ab4;border-radius:6px;margin:2px 0 0;cursor:pointer;background:#fff;position:relative}
+.task input:checked{background:#c15c91;border-color:#c15c91}
+.task input:checked:after{content:"✓";position:absolute;color:white;font-size:14px;top:-2px;left:3px;font-weight:bold}
+.task label{cursor:pointer;flex:1}
+.task.done label{color:#92909a;text-decoration:line-through}
+.task .exam-tag{display:block;width:max-content;font-size:10px;background:#e7f5ec;color:#398453;padding:3px 8px;border-radius:20px;margin-top:4px}
+.footer{background:var(--pink);border-radius:17px;padding:15px;color:#91466f;display:flex;flex-direction:column;gap:10px}
+.footer h3{font-size:17px;margin:0}
+.footer p{font-size:12px;margin:0;line-height:1.8}
+.bottomline{font-size:11px}
+.reset{border:1px solid #d9b5c8;background:transparent;color:#91466f;border-radius:10px;padding:10px;font:inherit;font-size:12px;cursor:pointer}
+.reset:hover{background:#f8dce9}
+.credit{text-align:center;color:#999;font-size:11px;margin-top:1px}
+@media(min-width:560px){body{padding-top:30px}.hero{padding:21px}.hero-img{height:145px}.day{padding:16px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="hero">
+    <div class="topline"><span class="pill">STUDY PLANNER</span><span class="name">♡ مبینا ♡</span></div>
+    <h1>My Study Diary</h1>
+    <div class="tagline">A little progress every day makes a big difference.</div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80" alt="Pastel study desk" onerror="this.style.display='none'">
+    <div class="progress-label"><span>میزان پیشرفت برنامه</span><span class="percent" id="percent">۰٪</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="stats">
+      <div class="stat"><strong id="doneCount">۰</strong><span>انجام‌شده</span></div>
+      <div class="stat"><strong id="leftCount">۳۱</strong><span>باقی‌مانده</span></div>
+      <div class="stat"><strong id="totalCount">۳۱</strong><span>کل تسک‌ها</span></div>
+    </div>
+  </section>
+
+  <div class="section-title"><h2>♡ برنامه روزانه</h2><span class="pill">۸ روز مطالعه</span></div>
+  <section class="days" id="days"></section>
+
+  <section class="footer">
+    <h3>Little by little, you got this! ♡</h3>
+    <p id="encouragement">هر تیک یه قدم نزدیک‌تر به تموم کردن امتحاناته. ادامه بده!</p>
+    <div class="bottomline"><span>Your study journey</span><span id="journey">۰ / ۳۱</span></div>
+    <div id="syncStatus" role="status" aria-live="polite" style="font-size:11px;text-align:center;color:#945c7b">در حال اتصال به فضای ذخیره‌سازی…</div>
+    <button class="reset" id="reset">شروع دوباره از صفر</button>
+  </section>
+  <div class="credit">Made with ♡ for Mobina</div>
+</main>
+<script>
+const days = [
+ {date:"سه‌شنبه ۱۰/۱",subjects:"فیزیک",tasks:["فیزیک، فصل دوم، بخش اول (مطالعه)","فیزیک، فصل دوم، بخش دوم (مطالعه)"]},
+ {date:"چهارشنبه ۱۰/۲",subjects:"فیزیک و شیمی",tasks:["فیزیک، فصل دوم، بخش سوم (مطالعه)","فیزیک، فصل دوم، بخش سوم [آخر] (مطالعه)","فیزیک، فصل دوم، سوالات آخر فصل (حل تمرین)","شیمی، فصل اول، بخش اول (مطالعه)"]},
+ {date:"پنجشنبه ۱۰/۳",subjects:"شیمی و فیزیک",tasks:["شیمی، فصل اول، بخش دوم (مطالعه)","شیمی، فصل اول، بخش سوم [آخر] (مطالعه)","فیزیک، فصل اول، نمونه سوال (حل تمرین)","شیمی، فصل اول، سوالات آخر فصل (حل تمرین)"]},
+ {date:"جمعه ۱۰/۴",subjects:"فیزیک و شیمی",tasks:["شیمی، فصل دوم، بخش اول (مطالعه)","فیزیک، فصل دوم، نمونه سوال (حل تمرین)","فیزیک، فصل اول و دوم، مرور (مطالعه)","فیزیک، فصل اول و دوم، نمونه سوال (حل تمرین) — پارت چهارم/۱","فیزیک، فصل اول و دوم، نمونه سوال (حل تمرین) — پارت چهارم/۲"]},
+ {date:"شنبه ۱۰/۵",subjects:"امتحان فیزیک و شیمی",exam:true,tasks:["فیزیک، فصل اول و دوم، مرور و تمرین (آمادگی برای امتحان)","امتحان فیزیک","شیمی، فصل دوم، بخش دوم (مطالعه)","شیمی، فصل دوم، بخش سوم [آخر] (حل تمرین)"]},
+ {date:"یکشنبه ۱۰/۶",subjects:"شیمی و دینی",tasks:["شیمی، فصل دوم، سوالات آخر فصل (حل تمرین)","شیمی، فصل اول و دوم، مرور (مطالعه)","دینی، بخش اول (مطالعه)","دینی، بخش دوم [آخر] (مطالعه)"]},
+ {date:"دوشنبه ۱۰/۷",subjects:"دینی و ریاضی",tasks:["دینی، مرور (آمادگی برای امتحان)","امتحان دینی","ریاضی، درس اول (مطالعه و حل تمرین)","ریاضی، درس دوم (مطالعه و حل تمرین)"]},
+ {date:"سه‌شنبه ۱۰/۸",subjects:"شیمی و ریاضی",tasks:["ریاضی، درس اول و دوم، نمونه سوال (حل تمرین)","شیمی، فصل اول و دوم، مرور (مطالعه)","شیمی، فصل اول و دوم، نمونه سوال (حل تمرین)","شیمی، فصل اول و دوم، نمونه سوال (حل تمرین)"]}
+];
+const total=days.reduce((n,d)=>n+d.tasks.length,0);
+const STORE_KEY="mobina-study-diary-v1";
+const BIN_ID="6b2a644d27a63f3294d3a036";
+const ACCESS_KEY="$2a$10$T3c8BV2YLY8SC4qA21S/tOqm.z6WF671tnCWCvxWH44zqPCMkRbky";
+const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+let state={done:Array(total).fill(false),expanded:days.map(()=>true)};
+let cloudReady=false,saveTimer=null,saving=false,pendingSave=false;
+const statusEl=()=>document.getElementById("syncStatus");
+function setSyncStatus(message,color){const el=statusEl();if(el){el.textContent=message;if(color)el.style.color=color;}}
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+ if(saved && Array.isArray(saved.done)){
+   state.done=Array.from({length:total},(_,i)=>Boolean(saved.done[i]));
+   if(Array.isArray(saved.expanded)) state.expanded=Array.from({length:days.length},(_,i)=>saved.expanded[i]!==false);
+ }
+}catch(e){}
+function saveLocal(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function scheduleCloudSave(){
+ saveLocal();
+ if(!cloudReady){setSyncStatus("تغییرات فعلاً روی همین دستگاه نگه داشته شد؛ اتصال ابری برقرار نیست.","#b05a70");return;}
+ setSyncStatus("در حال ذخیره…");
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(pushCloud,650);
+}
+async function pushCloud(){
+ if(!cloudReady)return;
+ if(saving){pendingSave=true;return;}
+ saving=true;
+ try{
+  do{
+   pendingSave=false;
+   const payload={done:[...state.done],expanded:[...state.expanded]};
+   const response=await fetch(API_URL,{method:"PUT",headers:{"Content-Type":"application/json","X-Access-Key":ACCESS_KEY},body:JSON.stringify(payload)});
+   if(!response.ok){const detail=await response.text();throw new Error(`HTTP ${response.status}: ${detail}`);}
+  }while(pendingSave);
+  setSyncStatus("ذخیره شد ♡", "#398453");
+ }catch(error){console.error("JSONBin save failed:",error);setSyncStatus("ذخیرهٔ ابری ناموفق بود؛ اتصال اینترنت یا دسترسی کلید را بررسی کن.","#b05a70");}
+ finally{saving=false;}
+}
+async function loadCloud(){
+ try{
+  setSyncStatus("در حال دریافت آخرین وضعیت…");
+  const response=await fetch(`${API_URL}?meta=false`,{headers:{"X-Access-Key":ACCESS_KEY}});
+  if(!response.ok){const detail=await response.text();throw new Error(`HTTP ${response.status}: ${detail}`);}
+  const data=await response.json();
+  const record=data.record??data;
+  if(!record || !Array.isArray(record.done))throw new Error("ساختار دادهٔ Bin معتبر نیست.");
+  const oldDone=record.done;
+  const oldExpanded=Array.isArray(record.expanded)?record.expanded:[];
+  state.done=Array.from({length:total},(_,i)=>Boolean(oldDone[i]));
+  state.expanded=Array.from({length:days.length},(_,i)=>oldExpanded[i]!==false);
+  cloudReady=true;
+  saveLocal();
+  render();
+  if(oldDone.length!==total || oldExpanded.length!==days.length){setSyncStatus("وضعیت قبلی دریافت شد؛ در حال هماهنگ‌سازی…");scheduleCloudSave();}
+  else setSyncStatus("آخرین وضعیت دریافت شد ♡", "#398453");
+ }catch(error){
+  console.error("JSONBin load failed:",error);
+  cloudReady=false;
+  render();
+  setSyncStatus("اتصال به ذخیره‌سازی ابری برقرار نشد؛ تیک‌ها ممکن است همگام نشوند.","#b05a70");
+ }
+}
+function offsetFor(dayIndex){return days.slice(0,dayIndex).reduce((n,d)=>n+d.tasks.length,0);}
+function render(){
+ const host=document.getElementById("days");host.innerHTML="";
+ days.forEach((day,di)=>{
+  const offset=offsetFor(di),checked=day.tasks.filter((_,ti)=>state.done[offset+ti]).length;
+  const card=document.createElement("article");card.className="day";
+  const head=document.createElement("div");head.className="day-head";head.setAttribute("role","button");head.setAttribute("tabindex","0");head.setAttribute("aria-expanded",String(state.expanded[di]));
+  const left=document.createElement("div");
+  const title=document.createElement("div");title.className="day-title";title.textContent=day.date;
+  if(day.exam){const badge=document.createElement("span");badge.className="exam-badge";badge.textContent="روز امتحان";title.appendChild(badge);}
+  const subjects=document.createElement("div");subjects.className="subjects";subjects.textContent=day.subjects;left.append(title,subjects);
+  const right=document.createElement("div");right.className="day-right";
+  const count=document.createElement("span");count.className="count"+(checked===day.tasks.length?" complete":"");count.textContent=fa(checked)+"/"+fa(day.tasks.length);
+  const chev=document.createElement("span");chev.className="chevron";chev.textContent=state.expanded[di]?"⌃":"⌄";right.append(count,chev);head.append(left,right);
+  const toggle=()=>{state.expanded[di]=!state.expanded[di];scheduleCloudSave();render();};
+  head.addEventListener("click",toggle);head.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  card.appendChild(head);
+  if(state.expanded[di]){
+   const tasks=document.createElement("div");tasks.className="tasks";
+   day.tasks.forEach((task,ti)=>{
+    const idx=offset+ti,row=document.createElement("div");row.className="task"+(state.done[idx]?" done":"");
+    const input=document.createElement("input");input.type="checkbox";input.id="task-"+idx;input.checked=state.done[idx];input.setAttribute("aria-label",task);
+    input.addEventListener("change",()=>{state.done[idx]=input.checked;scheduleCloudSave();render();});
+    const label=document.createElement("label");label.htmlFor=input.id;label.textContent=task;row.append(input,label);
+    if(task.startsWith("امتحان")){const tag=document.createElement("span");tag.className="exam-tag";tag.textContent="EXAM DAY";label.appendChild(tag);}
+    tasks.appendChild(row);
+   });
+   card.appendChild(tasks);
+  }
+  host.appendChild(card);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const count=state.done.filter(Boolean).length,p=Math.round(count/total*100);
+ document.getElementById("percent").textContent=fa(p)+"٪";
+ document.getElementById("fill").style.width=p+"%";
+ document.getElementById("doneCount").textContent=fa(count);
+ document.getElementById("leftCount").textContent=fa(total-count);
+ document.getElementById("totalCount").textContent=fa(total);
+ document.getElementById("journey").textContent=fa(count)+" / "+fa(total);
+ document.getElementById("encouragement").textContent=count===total?"مبینا، برنامه رو کامل کردی. خسته نباشی! 🎀":"هر تیک یه قدم نزدیک‌تر به تموم کردن امتحاناته. ادامه بده!";
+}
+document.getElementById("reset").addEventListener("click",()=>{
+ if(confirm("همه تیک‌ها پاک بشن و برنامه از اول شروع بشه؟")){
+  state.done=Array(total).fill(false);scheduleCloudSave();render();
+ }
+});
+render();
+loadCloud();
+</script>
+</body>
+</html>
